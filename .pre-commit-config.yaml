@@ -1,0 +1,18 @@
+# Vérifications avant chaque commit (outil existant : https://pre-commit.com)
+# Installation : pip install pre-commit, puis : pre-commit install (installe les deux hooks)
+default_install_hook_types: [pre-commit, commit-msg]
+
+repos:
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb  # frozen: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+        args: [--fix]
+
+  # Vérifie le message de commit (Conventional Commits).
+  - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+    rev: 1f1ac45c93d1c2ce36b71330252c489a5f4f2724  # frozen: v9.27.0
+    hooks:
+      - id: commitlint
+        stages: [commit-msg]
+        additional_dependencies: ['@commitlint/config-conventional@21.3.0']
